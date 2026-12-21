@@ -1,0 +1,12 @@
+# Secrets
+.env
+.cache
+.cache-*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store

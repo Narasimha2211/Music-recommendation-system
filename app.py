@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request
 import pickle
 import pandas as pd
@@ -7,9 +8,17 @@ from spotipy.oauth2 import SpotifyClientCredentials
 
 app = Flask(__name__)
 
-# Spotify API credentials
-CLIENT_ID = "f334f87680604aa18a54ea468bdde0d7"
-CLIENT_SECRET = "78d6400c39e04f9ebf4c30e1d082f6f3"
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+# Spotify API credentials, set in .env (see .env.example)
+CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
+CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
+if not CLIENT_ID or not CLIENT_SECRET:
+    raise RuntimeError("Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in your environment or .env file")
 
 # Initialize the Spotify client
 client_credentials_manager = SpotifyClientCredentials(client_id=CLIENT_ID, client_secret=CLIENT_SECRET)
